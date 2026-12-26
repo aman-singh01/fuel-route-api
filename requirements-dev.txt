@@ -1,0 +1,4 @@
+-r requirements.txt
+# Only needed to rebuild planner/data with build_station_data
+geonamescache==3.0.2
+zipcodes==3.0.1
