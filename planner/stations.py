@@ -1,7 +1,7 @@
 """Fuel stations, held in memory, and the search for those along a route."""
 import csv
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -46,7 +46,7 @@ def all_stations():
     return stations, coords, np.array([s.located == "town" for s in stations])
 
 
-@lru_cache(maxsize=None)
+@cache
 def average_price(state):
     """The state's average listed price, or the national one if it has none."""
     stations = all_stations()[0]
@@ -80,7 +80,7 @@ def stations_along(route, corridor_miles, town_corridor_miles):
     offset = haversine_miles(*coords[near].T, lats[closest], lngs[closest])
     found = [
         RouteStation(stations[i], float(marks[c]), float(d))
-        for i, c, d in zip(near, closest, offset)
+        for i, c, d in zip(near, closest, offset, strict=True)
         if d <= (town_corridor_miles if only_town[i] else corridor_miles)
     ]
     return sorted(found, key=lambda s: s.route_mile)

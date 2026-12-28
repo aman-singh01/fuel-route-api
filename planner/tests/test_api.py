@@ -17,7 +17,7 @@ def encode(points, precision=5):
     out, last = "", (0, 0)
     for point in points:
         ints = tuple(round(v * 10**precision) for v in point)
-        for now, before in zip(ints, last):
+        for now, before in zip(ints, last, strict=True):
             v = (now - before) << 1
             v = ~v if now < before else v
             while v >= 0x20:

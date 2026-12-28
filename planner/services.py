@@ -1,5 +1,6 @@
 """Combine geocoding, routing and optimisation into the API's answer."""
 import math
+from itertools import pairwise
 
 import numpy as np
 from django.conf import settings
@@ -34,8 +35,11 @@ def plan_trip(start_text, finish_text, min_saving):
         calls += route_calls
         cache.set(key, plan, settings.PLAN_CACHE_SECONDS)
     ends = {
-        "start": {"query": start_text, "matched": start_name, "lat": start[0], "lng": start[1]},
-        "finish": {"query": finish_text, "matched": finish_name, "lat": finish[0], "lng": finish[1]},
+        end: {"query": query, "matched": name, "lat": point[0], "lng": point[1]}
+        for end, query, name, point in (
+            ("start", start_text, start_name, start),
+            ("finish", finish_text, finish_name, finish),
+        )
     }
     return {**ends, **plan}, calls
 
@@ -72,7 +76,7 @@ def _fill_gaps(nearby, route, reach):
     if not nearby or nearby[0].route_mile > settings.MAX_MILES_TO_FIRST_STATION:
         filled.append(_estimated_stop(route, 0.0))
     marks = sorted({0.0, route.miles, *(s.route_mile for s in nearby)})
-    for here, ahead in zip(marks, marks[1:]):
+    for here, ahead in pairwise(marks):
         parts = math.ceil((ahead - here) / reach)
         filled += [
             _estimated_stop(route, here + (ahead - here) * i / parts) for i in range(1, parts)

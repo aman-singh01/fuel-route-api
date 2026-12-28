@@ -105,7 +105,9 @@ class Command(BaseCommand):
 
         with open(DATA / "stations.csv", "w", encoding="utf-8", newline="") as f:
             out = csv.writer(f, lineterminator="\n")
-            out.writerow(["id", "name", "address", "city", "state", "price", "lat", "lng", "located"])
+            out.writerow(
+                ["id", "name", "address", "city", "state", "price", "lat", "lng", "located"]
+            )
             out.writerows(stations.values())
 
         station_disputes = sorted(
