@@ -132,3 +132,7 @@ python manage.py build_station_data
 The first run downloads about 8 MB from OpenStreetMap. The matching rules are in `planner/osm_matching.py`.
 
 Station locations are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. Place data comes from [GeoNames](https://www.geonames.org/) (CC BY 4.0) and the `zipcodes` package.
+
+## License
+
+[MIT](LICENSE)
